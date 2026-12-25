@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AccessProof trusted source manifest v1",
+  "type": "object",
+  "required": ["schema_version", "blocks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "document_id": {"type": "string"},
+    "blocks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "properties": {"id": {"type": "string", "minLength": 1}},
+        "oneOf": [
+          {"properties": {"kind": {"const": "heading"}, "text": {"type": "string", "minLength": 1}, "level": {"type": "integer", "minimum": 1, "maximum": 6}}, "required": ["text", "level"]},
+          {"properties": {"kind": {"enum": ["text", "math"]}, "text": {"type": "string", "minLength": 1}}, "required": ["text"]},
+          {"properties": {
+            "kind": {"const": "chart"}, "caption": {"type": "string", "minLength": 1},
+            "label_header": {"type": "string", "minLength": 1}, "value_header": {"type": "string", "minLength": 1},
+            "rows": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2, "maxItems": 2,
+              "prefixItems": [{"type": "string", "minLength": 1}, {"type": "string", "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"}]}}
+          }, "required": ["caption", "label_header", "value_header", "rows"]}
+        ]
+      }
+    }
+  },
+  "$comment": "The runtime additionally enforces normalized nonblank strings and unique block IDs / chart labels."
+}

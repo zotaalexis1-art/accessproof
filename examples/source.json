@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "document_id": "synthetic-001",
+  "blocks": [
+    {
+      "id": "title",
+      "kind": "heading",
+      "level": 1,
+      "text": "Experiment 1"
+    },
+    {
+      "id": "summary",
+      "kind": "text",
+      "text": "Trial 1 collected 18 samples at 20 \u00b0C."
+    },
+    {
+      "id": "formula",
+      "kind": "math",
+      "text": "y equals 3 x plus 3"
+    },
+    {
+      "id": "chart",
+      "kind": "chart",
+      "caption": "Average displacement by trial",
+      "label_header": "Trial",
+      "value_header": "Displacement (mm)",
+      "rows": [
+        [
+          "A",
+          "2.25"
+        ],
+        [
+          "B",
+          "3.50"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "dataset": "synthetic-v1",
+  "cases": 120,
+  "true_positive": 110,
+  "true_negative": 10,
+  "false_positive": 0,
+  "false_negative": 0,
+  "accuracy": 1.0,
+  "categories": {
+    "clean": {
+      "cases": 10,
+      "correct": 10
+    },
+    "changed_text": {
+      "cases": 10,
+      "correct": 10
+    },
+    "missing_block": {
+      "cases": 10,
+      "correct": 10
+    },
+    "duplicate_block": {
+      "cases": 10,
+      "correct": 10
+    },
+    "reading_order": {
+      "cases": 10,
+      "correct": 10
+    },
+    "wrong_heading": {
+      "cases": 10,
+      "correct": 10
+    },
+    "changed_formula": {
+      "cases": 10,
+      "correct": 10
+    },
+    "missing_math_label": {
+      "cases": 10,
+      "correct": 10
+    },
+    "changed_chart_value": {
+      "cases": 10,
+      "correct": 10
+    },
+    "missing_chart_header": {
+      "cases": 10,
+      "correct": 10
+    },
+    "wrong_chart_unit": {
+      "cases": 10,
+      "correct": 10
+    },
+    "hidden_block": {
+      "cases": 10,
+      "correct": 10
+    }
+  },
+  "limitations": "Synthetic known mutations generated in-project; no independent evaluation or real-world accuracy claim."
+}

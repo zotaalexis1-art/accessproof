@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this experimental software, cite this repository and the version tested."
+title: AccessProof
+type: software
+version: 0.1.0
+authors:
+  - name: AccessProof contributors
+repository-code: https://github.com/zotaalexis1-art/accessproof
+license: MIT
