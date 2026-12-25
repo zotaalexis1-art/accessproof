@@ -14,3 +14,9 @@ The deterministic corpus contains 10 independently parameterized synthetic sourc
 6. Publish failures and limitations, dataset hashes/licenses and reproduction commands.
 
 No external participants, institutional affiliations, funding, formal adoption or independent results are claimed as of v0.1.0.
+
+## Execute a frozen labeled corpus
+
+Create a JSON manifest within the corpus root with schema_version=1, dataset, label_scope and cases. Each case specifies unique id, relative source JSON and output HTML paths, expected_pass (boolean independently assigned before scoring), category, provenance, license and label_method. Keep the source manifest and labels inaccessible to the transformation model beyond whatever source content is essential for its task. The scorer does not execute output HTML or contact model providers. Record model ID, prompt version, parameters and token counts separately in the experiment log.
+
+Run python -m accessproof evaluate path/to/manifest.json --output path/to/results.json. A positive prediction means a fidelity violation, so precision/recall refer to detecting violations. Undefined ratios are null. Outputs include hashes to support replication. Do not share copyrighted or private material without permission. The included examples/evaluation.json is only a synthetic smoke test.

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "dataset": "synthetic-smoke-example",
+  "label_scope": "Developer-authored controls, not independent assessment",
+  "cases": [
+    {"id":"clean","source":"source.json","output":"clean.html","expected_pass":true,"category":"clean","provenance":"AccessProof synthetic fixture","license":"MIT","label_method":"Developer-authored clean control"},
+    {"id":"corrupt","source":"source.json","output":"corrupted.html","expected_pass":false,"category":"chart_value","provenance":"AccessProof synthetic fixture","license":"MIT","label_method":"Developer-authored intentional chart-value change"}
+  ]
+}

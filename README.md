@@ -47,6 +47,10 @@ Source manifests and HTML annotations form a deliberately narrow interchange con
 
 120 deterministic synthetic pairs: 10 clean controls and 110 corrupted inputs across 11 mutation categories. The checked-in [result](docs/benchmark-results.json) reports 110 true positives, 10 true negatives, 0 false positives, and 0 false negatives on these cases. This is an internal regression corpus designed around supported rules, not evidence of generalization, a comparison with other tools, or independent validation.
 
+## Evaluate a separately labeled corpus
+
+Run `python -m accessproof evaluate examples/evaluation.json` for a two-case smoke test. The evaluation runner accepts a local manifest of independently labeled source/output pairs, records SHA-256 hashes, and reports accuracy, precision, recall and per-category results. The included example is synthetic and is not independent research evidence. See [evaluation protocol](docs/evaluation.md).
+
 ## Roadmap
 
 - Collect independent, licensed accessibility transformation pairs and separate held-out evaluation.

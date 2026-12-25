@@ -28,8 +28,15 @@ def main():
     g=sub.add_parser("generate"); g.add_argument("directory",type=Path)
     pdf=sub.add_parser("extract-pdf"); pdf.add_argument("pdf",type=Path); pdf.add_argument("output",type=Path)
     demo=sub.add_parser("demo"); demo.add_argument("--port",type=int,default=8765)
+    ev=sub.add_parser("evaluate"); ev.add_argument("manifest",type=Path); ev.add_argument("--output",type=Path)
     args=parser.parse_args()
     try:
+        if args.command=="evaluate":
+            from .evaluation import score
+            output=json.dumps(score(args.manifest),indent=2)+"\n"
+            if args.output: args.output.write_text(output,encoding="utf-8")
+            print(output,end="")
+            return 0
         if args.command=="extract-pdf":
             from .pdf_adapter import extract_pdf
             result=extract_pdf(args.pdf)
