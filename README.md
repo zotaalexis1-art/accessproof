@@ -25,6 +25,12 @@ python -m unittest discover -s tests -v
 
 Optional installation: `python -m pip install .`. The CLI exits 0 on pass, 1 on detected verification failure, and 2 on invalid input.
 
+## Interactive local lab and PDF text draft
+
+Run `python -m accessproof demo` and open http://127.0.0.1:8765 in your browser. The lab uses the same Python engine and never renders untrusted HTML.
+
+For PDF text extraction, install the optional dependency with `python -m pip install '.[pdf]'`, then run `python -m accessproof extract-pdf document.pdf draft.json`. This produces a **draft**, not a verified manifest. Review and correct it independently before changing source_status to reviewed. Tagged structure, charts, formulas and OCR are not provided by this adapter.
+
 ## What it verifies
 
 | Source element | Assertions |
@@ -48,4 +54,4 @@ Source manifests and HTML annotations form a deliberately narrow interchange con
 - Evaluate reading-order and chart fidelity with accessibility specialists and assistive technology users.
 - Publish baseline comparisons, error analysis, and negative results.
 
-See the [manifest JSON Schema](schema/source-v1.schema.json), [milestones](docs/roadmap.md), [evaluation protocol](docs/evaluation.md), [contributing](CONTRIBUTING.md), and [security](SECURITY.md). MIT licensed. Experimental v0.1.0.
+See the [manifest JSON Schema](schema/source-v1.schema.json), [milestones](docs/roadmap.md), [evaluation protocol](docs/evaluation.md), [contributing](CONTRIBUTING.md), and [security](SECURITY.md). MIT licensed. Experimental development version; initial pre-release v0.1.0.

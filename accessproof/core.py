@@ -67,6 +67,8 @@ class DocumentParser(HTMLParser):
 def validate_source(source):
     if not isinstance(source,dict) or type(source.get("schema_version")) is not int or source.get("schema_version") != 1:
         raise ValueError("expected source schema_version 1")
+    if source.get("source_status") == "draft":
+        raise ValueError("Draft extraction must be independently reviewed before verification; set source_status to reviewed only after correcting it.")
     blocks = source.get("blocks")
     if not isinstance(blocks,list) or not blocks:
         raise ValueError("source blocks must be a non-empty list")

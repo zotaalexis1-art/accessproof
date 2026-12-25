@@ -26,8 +26,20 @@ def main():
     v=sub.add_parser("verify"); v.add_argument("source",type=Path); v.add_argument("html",type=Path)
     b=sub.add_parser("benchmark"); b.add_argument("--output",type=Path)
     g=sub.add_parser("generate"); g.add_argument("directory",type=Path)
+    pdf=sub.add_parser("extract-pdf"); pdf.add_argument("pdf",type=Path); pdf.add_argument("output",type=Path)
+    demo=sub.add_parser("demo"); demo.add_argument("--port",type=int,default=8765)
     args=parser.parse_args()
     try:
+        if args.command=="extract-pdf":
+            from .pdf_adapter import extract_pdf
+            result=extract_pdf(args.pdf)
+            args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+            print("Draft manifest saved. Independent review required before verification.")
+            return 0
+        if args.command=="demo":
+            from .demo import serve
+            serve(args.port)
+            return 0
         if args.command=="verify":
             result=verify(json.loads(args.source.read_text(encoding="utf-8")),args.html.read_text(encoding="utf-8"))
             print(json.dumps(result,indent=2)); return 0 if result["passed"] else 1

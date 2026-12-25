@@ -11,6 +11,9 @@ requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = []
 
+[project.optional-dependencies]
+pdf = ["pypdf>=5,<7"]
+
 [project.scripts]
 accessproof = "accessproof.__main__:main"
 

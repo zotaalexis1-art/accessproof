@@ -10,3 +10,5 @@ A UTF-8 JSON object with schema_version=1 and a nonempty ordered blocks array. E
 Annotate each corresponding element with data-ap-id equal to its source ID. Do not nest annotated elements. Preserve native DOM order. Text comparison normalizes NFC and whitespace; it does not normalize case, punctuation, or signs. Every report requires further manual review irrespective of pass status.
 
 The source manifest is trusted input: it must be prepared independently and reviewed. If a transformation agent generates its own expected facts, it can defeat the check. The output is untrusted input and must not be opened in a privileged browser. This verifier parses without executing HTML.
+
+A manifest with source_status=draft is rejected by the verifier. This protects against directly treating the optional PDF adapter output as trusted ground truth. The author/reviewer must correct the extraction and explicitly set source_status to reviewed. This marker is an attestation, not proof of independent validation.
